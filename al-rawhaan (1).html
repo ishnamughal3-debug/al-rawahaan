@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Rawhaan — Extrait de Parfum</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Tenor+Sans&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #0a0508;
+    --deep: #130b18;
+    --plum: #2d1540;
+    --violet: #6b2fa0;
+    --lavender: #c39bd3;
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --cream: #f5f0e8;
+    --azure-primary: #1a3a6b;
+    --azure-accent: #4a9eca;
+    --bloom-primary: #6b1a3a;
+    --bloom-accent: #e87aab;
+    --noir-primary: #2d1540;
+    --noir-accent: #9b59b6;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noir);
+    color: var(--cream);
+    font-family: 'Tenor Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,5,8,0.95), transparent);
+    backdrop-filter: blur(2px);
+    transition: all 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(10,5,8,0.97);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .nav-logo span {
+    font-size: 0.65rem;
+    display: block;
+    letter-spacing: 0.5em;
+    color: var(--lavender);
+    font-family: 'Tenor Sans', sans-serif;
+    margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    transition: opacity 0.3s, color 0.3s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-cart {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--cream);
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+    position: relative;
+  }
+
+  .nav-cart:hover { opacity: 1; }
+
+  .cart-count {
+    position: absolute;
+    top: -8px; right: -8px;
+    background: var(--gold);
+    color: var(--noir);
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    font-size: 0.65rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Tenor Sans', sans-serif;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cart-count.visible { opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    /* background:
+      radial-gradient(ellipse 70% 80% at 70% 50%, rgba(107,47,160,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(74,158,202,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 50% at 80% 20%, rgba(232,122,171,0.08) 0%, transparent 50%),
+      var(--noir); */
+  }
+
+  .hero-bg-bottle {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    opacity: 0.15;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(-50%) translateY(0); }
+    50% { transform: translateY(-50%) translateY(-20px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--lavender);
+    font-size: 1.2em;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--lavender);
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 1rem 2.5rem;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+
+  .hero-cta:hover { color: var(--noir); }
+  .hero-cta:hover::before { transform: scaleX(1); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.4;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: fadeIn 2s 1.5s forwards;
+    opacity: 0;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    50% { opacity: 1; transform: scaleY(1); }
+    100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 0.4; }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 1rem 0;
+    background: rgba(45,21,64,0.3);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    padding: 0 3rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  .marquee-item .dot { color: var(--lavender); margin-right: 3rem; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 8rem 4rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+  }
+
+  /* ── COLLECTION ── */
+  #collection {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(45,21,64,0.6), transparent),
+      var(--noir);
+  }
+
+  .collection-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .collection-header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--lavender);
+    font-size: 1.2rem;
+    margin-top: 1rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    position: relative;
+    background: rgba(45,21,64,0.2);
+    border: 1px solid rgba(201,168,76,0.1);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.4s, transform 0.4s;
+    group: true;
+  }
+
+  .product-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-8px);
+  }
+
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-card:hover .bottle-svg { transform: scale(1.05) translateY(-8px); }
+
+  .product-visual {
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* AZURE */
+  .card-azure .product-visual {
+    background:
+      radial-gradient(ellipse 80% 80% at 50% 60%, rgba(26,58,107,0.6), transparent),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(74,158,202,0.3), transparent),
+      linear-gradient(160deg, #050d1a, #0d1f3d);
+  }
+
+  /* NOIR */
+  .card-noir .product-visual {
+    background:
+      radial-gradient(ellipse 80% 80% at 50% 60%, rgba(45,21,64,0.8), transparent),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(155,89,182,0.4), transparent),
+      linear-gradient(160deg, #0a0508, #200b30);
+  }
+
+  /* BLOOM */
+  .card-bloom .product-visual {
+    background:
+      radial-gradient(ellipse 80% 80% at 50% 60%, rgba(107,26,58,0.6), transparent),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(232,122,171,0.3), transparent),
+      linear-gradient(160deg, #1a050e, #3d0d20);
+  }
+
+  .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,5,8,0.8) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 2rem;
+    z-index: 10;
+  }
+
+  .add-to-cart-btn {
+    background: var(--gold);
+    color: var(--noir);
+    border: none;
+    padding: 0.8rem 2rem;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+    transform: translateY(20px);
+    transition: all 0.4s;
+  }
+
+  .product-card:hover .add-to-cart-btn {
+    transform: translateY(0);
+  }
+
+  .add-to-cart-btn:hover { background: var(--gold-light); }
+
+  .bottle-svg {
+    transition: transform 0.5s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .product-info {
+    padding: 1.8rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .product-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-azure .product-name { color: #7ec8e3; }
+  .card-noir .product-name { color: var(--lavender); }
+  .card-bloom .product-name { color: #e8a0c0; }
+
+  .product-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(245,240,232,0.5);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .product-notes {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .note-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgba(201,168,76,0.25);
+    color: rgba(245,240,232,0.5);
+    border-radius: 0;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .product-size {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    opacity: 0.4;
+    text-transform: uppercase;
+  }
+
+  /* ── BRAND STORY ── */
+  #story {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8rem 4rem;
+  }
+
+  .story-visual {
+    position: relative;
+  }
+
+  .story-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 60%, rgba(107,47,160,0.4), transparent),
+      linear-gradient(160deg, #130b18, #1f0d2e);
+    border: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-frame::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15), transparent);
+    top: 20%; left: 20%;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.3); opacity: 1; }
+  }
+
+  .story-ornament {
+    position: absolute;
+    top: -1px; right: -1px;
+    width: 60px; height: 60px;
+    border-top: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+
+  .story-ornament-bl {
+    position: absolute;
+    bottom: -1px; left: -1px;
+    width: 60px; height: 60px;
+    border-bottom: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+
+  .story-big-text {
+    font-family: 'Cinzel', serif;
+    font-size: 5rem;
+    color: rgba(201,168,76,0.15);
+    text-align: center;
+    letter-spacing: 0.2em;
+    line-height: 1;
+  }
+
+  .story-content { }
+
+  .story-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.7);
+    margin-top: 1.5rem;
+  }
+
+  .story-content p + p { margin-top: 1rem; }
+
+  .story-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-top: 2.5rem;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    background: rgba(45,21,64,0.15);
+    padding: 5rem 4rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .feature-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 1.5rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+
+  .feature-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.8rem;
+    color: var(--gold);
+  }
+
+  .feature-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(245,240,232,0.5);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 5rem 4rem 3rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    background: rgba(10,5,8,0.9);
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4rem;
+  }
+
+  .footer-brand { max-width: 280px; }
+
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--lavender);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+  }
+
+  .social-link:hover {
+    background: var(--gold);
+    color: var(--noir);
+  }
+
+  .footer-links h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .footer-links ul { list-style: none; }
+
+  .footer-links li {
+    margin-bottom: 0.7rem;
+  }
+
+  .footer-links a {
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    opacity: 0.35;
+  }
+
+  .footer-bottom a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(45,21,64,0.95);
+    border: 1px solid var(--gold);
+    padding: 1rem 1.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    z-index: 9000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s;
+    backdrop-filter: blur(10px);
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* ── CART SIDEBAR ── */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    backdrop-filter: blur(4px);
+  }
+
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-sidebar {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 420px;
+    background: var(--deep);
+    border-left: 1px solid rgba(201,168,76,0.15);
+    z-index: 201;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cart-sidebar.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 2rem;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cart-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+
+  .cart-close {
+    background: none;
+    border: none;
+    color: var(--cream);
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+
+  .cart-close:hover { opacity: 1; }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem 2rem;
+  }
+
+  .cart-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    align-items: center;
+  }
+
+  .cart-item-visual {
+    width: 60px; height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .cart-item-info { flex: 1; }
+
+  .cart-item-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.2rem;
+  }
+
+  .cart-item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--lavender);
+  }
+
+  .cart-item-qty {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .qty-btn {
+    background: none;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    width: 24px; height: 24px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qty-btn:hover { background: rgba(201,168,76,0.2); }
+
+  .qty-num { font-size: 0.85rem; min-width: 20px; text-align: center; }
+
+  .cart-empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: rgba(245,240,232,0.3);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+
+  .cart-footer {
+    padding: 1.5rem 2rem 2rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+  }
+
+  .cart-total span:last-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+  }
+
+  .checkout-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--noir);
+    border: none;
+    padding: 1.2rem;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .checkout-btn:hover { background: var(--gold-light); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 2rem; }
+    section { padding: 5rem 2rem; }
+    .products-grid { grid-template-columns: 1fr; max-width: 400px; }
+    #story { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .features { padding: 4rem 2rem; }
+    .footer-top { flex-direction: column; gap: 3rem; }
+    footer { padding: 4rem 2rem 2rem; }
+    .cart-sidebar { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    AL-RAWHAAN
+    <span>Extrait de Parfum</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#story">About</a></li>
+    <li><a href="https://alrawhaan.com.pk" target="_blank">Visit Site</a></li>
+  </ul>
+  <div class="nav-cart" onclick="toggleCart()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 01-8 0"/>
+    </svg>
+    <span class="cart-count" id="cartCount">0</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    
+  </div>
+
+  <!-- Decorative large bottle silhouette -->
+   <svg class="hero-bg-bottle" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <img src="bag.png" alt="">
+    <!-- <ellipse cx="90" cy="30" rx="22" ry="12" fill="rgba(201,168,76,0.6)" rx="22"/>
+    <rect x="75" y="30" width="30" height="40" fill="rgba(201,168,76,0.4)"/>
+    <path d="M55 90 Q55 70 90 70 Q125 70 125 90 L135 280 Q135 295 90 295 Q45 295 45 280 Z" fill="rgba(107,47,160,0.5)"/>
+    <path d="M60 130 Q90 115 120 130" stroke="rgba(201,168,76,0.3)" stroke-width="1" fill="none"/>
+    <text x="90" y="200" text-anchor="middle" font-family="serif" font-size="18" fill="rgba(201,168,76,0.5)" letter-spacing="4">NOIR</text> -->
+  </svg> 
+  
+
+  
+
+  <div class="hero-content">
+    
+    <div class="hero-eyebrow">Al-Rawhaan · Karachi, Pakistan</div>
+    <h1 class="hero-title">
+      Where Scent<br>Becomes <em>Identity</em>
+    </h1>
+    <p class="hero-sub">Three fragrances. Three worlds.<br>Crafted from premium ingredients, sourced with integrity.</p>
+    <a href="#collection" class="hero-cta">
+      Explore Collection
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Long Lasting <span class="dot">◆</span></span>
+    <span class="marquee-item">Extrait de Parfum <span class="dot">◆</span></span>
+    <span class="marquee-item">Premium Ingredients <span class="dot">◆</span></span>
+    <span class="marquee-item">Al-Rawhaan <span class="dot">◆</span></span>
+    <span class="marquee-item">alrawhaan.com.pk <span class="dot">◆</span></span>
+    <span class="marquee-item">Long Lasting <span class="dot">◆</span></span>
+    <span class="marquee-item">Extrait de Parfum <span class="dot">◆</span></span>
+    <span class="marquee-item">Premium Ingredients <span class="dot">◆</span></span>
+    <span class="marquee-item">Al-Rawhaan <span class="dot">◆</span></span>
+    <span class="marquee-item">alrawhaan.com.pk <span class="dot">◆</span></span>
+    <!-- doubled for seamless loop -->
+    <span class="marquee-item">Long Lasting <span class="dot">◆</span></span>
+    <span class="marquee-item">Extrait de Parfum <span class="dot">◆</span></span>
+    <span class="marquee-item">Premium Ingredients <span class="dot">◆</span></span>
+    <span class="marquee-item">Al-Rawhaan <span class="dot">◆</span></span>
+    <span class="marquee-item">alrawhaan.com.pk <span class="dot">◆</span></span>
+    <span class="marquee-item">Long Lasting <span class="dot">◆</span></span>
+    <span class="marquee-item">Extrait de Parfum <span class="dot">◆</span></span>
+    <span class="marquee-item">Premium Ingredients <span class="dot">◆</span></span>
+    <span class="marquee-item">Al-Rawhaan <span class="dot">◆</span></span>
+    <span class="marquee-item">alrawhaan.com.pk <span class="dot">◆</span></span>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="collection-header">
+    <span class="section-eyebrow">The Collection</span>
+    <h2 class="section-title">Three Worlds, One House</h2>
+    <p>Each fragrance is an invitation — to a memory, a mood, a moment.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- AZURE -->
+    <div class="product-card card-azure" onclick="">
+      <div class="product-visual">
+        <img class="bottle-svg" src="azure.png" alt="Azure Perfume"
+          style="height: 320px; width: auto; object-fit: contain; filter: drop-shadow(0 20px 50px rgba(74,158,202,0.5));">
+        <div class="product-overlay">
+          <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('Azure', 4800)">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Azure</div>
+        <div class="product-tagline">The depth of open waters</div>
+        <div class="product-notes">
+          <span class="note-tag">Bergamot</span>
+          <span class="note-tag">Aquatic</span>
+          <span class="note-tag">Cedarwood</span>
+          <span class="note-tag">Amber</span>
+        </div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">PKR 4,800</div>
+            <div class="product-size">30ml · Extrait</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOIR -->
+    <div class="product-card card-noir">
+      <div class="product-visual">
+        <img class="bottle-svg" src="noir.png" alt="Noir Perfume"
+          style="height: 320px; width: auto; object-fit: contain; filter: drop-shadow(0 20px 50px rgba(155,89,182,0.6));">
+        <div class="product-overlay">
+          <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('Noir', 5200)">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Noir</div>
+        <div class="product-tagline">An identity carved in shadow</div>
+        <div class="product-notes">
+          <span class="note-tag">Oud</span>
+          <span class="note-tag">Black Pepper</span>
+          <span class="note-tag">Vetiver</span>
+          <span class="note-tag">Musk</span>
+        </div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">PKR 5,200</div>
+            <div class="product-size">30ml · Extrait</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOOM -->
+    <div class="product-card card-bloom">
+      <div class="product-visual">
+        <img class="bottle-svg" src="bloom.png" alt="Bloom Perfume"
+          style="height: 320px; width: auto; object-fit: contain; filter: drop-shadow(0 20px 50px rgba(232,122,171,0.5));">
+        <div class="product-overlay">
+          <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('Bloom', 4500)">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Bloom</div>
+        <div class="product-tagline">The moment a garden breathes</div>
+        <div class="product-notes">
+          <span class="note-tag">Rose</span>
+          <span class="note-tag">Jasmine</span>
+          <span class="note-tag">Peony</span>
+          <span class="note-tag">Sandalwood</span>
+        </div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">PKR 4,500</div>
+            <div class="product-size">30ml · Extrait</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="features-grid">
+    <div>
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="feature-title">Long Lasting</div>
+      <div class="feature-desc">Performance that stays with you from dawn to dusk — and beyond.</div>
+    </div>
+    <div>
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M12 2C8 2 4 5 4 9c0 5 8 13 8 13s8-8 8-13c0-4-3.6-7-8-7z"/>
+        </svg>
+      </div>
+      <div class="feature-title">Extrait de Parfum</div>
+      <div class="feature-desc">The highest concentration — pure, intense, unforgettable.</div>
+    </div>
+    <div>
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="feature-title">Premium Ingredients</div>
+      <div class="feature-desc">Sourced with integrity from the world's finest origins.</div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<div id="story" style="background: radial-gradient(ellipse 80% 50% at 50% 50%, rgba(45,21,64,0.3), transparent), var(--noir);">
+  <span class="section-eyebrow" style="text-align:center; display:block;">Our Story</span>
+  <h2 class="section-title" style="text-align:center; margin-bottom:4rem;">A House Born from Passion</h2>
+
+  <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <p style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; line-height:1.9; color:rgba(245,240,232,0.7); font-style:italic;">
+      Al-Rawhaan was founded on a single conviction: that fragrance is more than scent — it is the invisible thread connecting memory, emotion, and identity. From the winding streets of Karachi, we craft each bottle as a vessel of intention.
+    </p>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; line-height:1.9; color:rgba(245,240,232,0.55); margin-top:1.5rem;">
+      Every formula is composed with premium raw materials, sourced globally and blended with care. We believe luxury is not in the price — it is in the devotion with which something is made.
+    </p>
+    <div style="margin-top:3rem; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:2rem; color:var(--gold);">Al-Rawhaan</div>
+    <div style="font-size:0.65rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--lavender); margin-top:0.3rem; opacity:0.6;">alrawhaan.com.pk</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">AL-RAWHAAN</span>
+      <div class="footer-tagline">Where Scent Becomes Identity</div>
+      <div class="footer-social">
+        <a href="#" class="social-link" title="Instagram">&#9670;</a>
+        <a href="#" class="social-link" title="Facebook">&#9632;</a>
+        <a href="#" class="social-link" title="TikTok">&#9650;</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Collection</h4>
+      <ul>
+        <li><a href="#collection">Azure</a></li>
+        <li><a href="#collection">Noir</a></li>
+        <li><a href="#collection">Bloom</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://alrawhaan.com.pk" target="_blank">alrawhaan.com.pk</a></li>
+        <li><a href="#">Karachi, Pakistan</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Al-Rawhaan. All rights reserved.</span>
+    <span>Crafted with devotion in Karachi</span>
+  </div>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <span class="cart-title">Your Selection</span>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your cart is empty.<br>Begin your journey.</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">PKR 0</span>
+    </div>
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // NAV SCROLL
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // CART STATE
+  let cart = [];
+
+  function addToCart(name, price) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ name, price, qty: 1 });
+    }
+    updateCart();
+    showToast(`${name} added to your selection`);
+  }
+
+  function updateCart() {
+    const el = document.getElementById('cartItems');
+    const footer = document.getElementById('cartFooter');
+    const countEl = document.getElementById('cartCount');
+    const totalEl = document.getElementById('cartTotal');
+
+    const totalQty = cart.reduce((a, i) => a + i.qty, 0);
+    countEl.textContent = totalQty;
+    countEl.classList.toggle('visible', totalQty > 0);
+
+    if (cart.length === 0) {
+      el.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Begin your journey.</div>';
+      footer.style.display = 'none';
+      return;
+    }
+
+    footer.style.display = 'block';
+    const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
+    totalEl.textContent = `PKR ${total.toLocaleString()}`;
+
+    const colors = { Azure: '#4a9eca', Noir: '#9b59b6', Bloom: '#e87aab' };
+
+    el.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item">
+        <div class="cart-item-visual">
+          <svg width="30" height="50" viewBox="0 0 30 50">
+            <rect x="8" y="0" width="14" height="6" rx="1" fill="${colors[item.name] || '#888'}"/>
+            <rect x="5" y="6" width="20" height="40" rx="2" fill="${colors[item.name] || '#888'}" opacity="0.8"/>
+            <text x="15" y="28" text-anchor="middle" font-size="4" fill="white" opacity="0.7">${item.name.slice(0,3).toUpperCase()}</text>
+          </svg>
+        </div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">PKR ${(item.price * item.qty).toLocaleString()}</div>
+        </div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function changeQty(idx, delta) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    updateCart();
+  }
+
+  function toggleCart() {
+    const sidebar = document.getElementById('cartSidebar');
+    const overlay = document.getElementById('cartOverlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+    document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
